@@ -2,7 +2,7 @@
 
 By Sebastian Carlos
 
-![](https://hacker-fables.onrender.com/assets/hacker-fables-cover.jpeg)
+![](https://sebastiancarlos.github.io/hacker-fables/assets/hacker-fables-cover.jpeg)
 
 # Table of Contents
 
@@ -1602,7 +1602,7 @@ Waaak Cock-a-doodle-doo Cluck bwak Cluck Cock-a-doodle-doo Cluck
 bwwwaaaaaaaaaak! Puk Bwwwaaaaaaaaaak Bwok?
 
 ![Chicken diagram
-1](https://hacker-fables.onrender.com/assets/chicken-diagram-1.png)
+1](https://sebastiancarlos.github.io/hacker-fables/assets/chicken-diagram-1.png)
 
 Cluck Cluckity puk bwak Cock-a-doodle-doo cluck... Pukaaak cluck Bok
 Cluck-a-buh-gawk waaak Bok Cluck-cluck-cluck Puk cock-a-doodle-doo
@@ -1612,7 +1612,7 @@ Cluck-a-buh-gawk Cluck-cluck-cluck Cock-a-doodle-doo Bwok Bwak Cluckity!
 Bwak Cluckity Pukaaak Cluck-cluck-cluck Bwwwaaaaaaaaaak:
 
 ![Chicken diagram
-2](https://hacker-fables.onrender.com/assets/chicken-diagram-2.png)
+2](https://sebastiancarlos.github.io/hacker-fables/assets/chicken-diagram-2.png)
 
 Bwak! Bwwwaaaaaaaaaak pukaaak[^1] waaak Puk Bwak Puk? Bwok Bwok cluckity
 Bwok? Cock-a-doodle-doo Bwak... Bwwwaaaaaaaaaak Bwwwaaaaaaaaaak...
@@ -1629,7 +1629,7 @@ Cluck-a-buh-gawk Bwak Waaak Bok Waaak Cluck-cluck-cluck. Cluckity
 Cock-a-doodle-doo!
 
 ![Chicken web app
-screenshot](https://hacker-fables.onrender.com/assets/chicken-web-app-screenshot.png)
+screenshot](https://sebastiancarlos.github.io/hacker-fables/assets/chicken-web-app-screenshot.png)
 
 Cluck Cluckity Bwok Cluck! Bwak Bwwwaaaaaaaaaak? Pukaaak Waaak puk Waaak
 Puk Cluck-a-buh-gawk Cluck-a-buh-gawk Pukaaak... Bok cluck-a-buh-gawk
@@ -1649,7 +1649,7 @@ Cluck Waaak cluck Bwak Bwak Cluck bok bwok Cluck-cluck-cluck cluck!
 Cock-a-doodle-doo...
 
 ![Chicken web app GitHub
-issue](https://hacker-fables.onrender.com/assets/chicken-web-app-github-issue.png)
+issue](https://sebastiancarlos.github.io/hacker-fables/assets/chicken-web-app-github-issue.png)
 
 #### Closing thoughts
 
