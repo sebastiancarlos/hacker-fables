@@ -151,6 +151,11 @@ def main() -> None:
         template_html(not_found_path, frontmatter)
         print("Templated 404.html with source YAML frontmatter.")
 
+    sitemap_path = DEST / "sitemap.xml"
+    if sitemap_path.exists():
+        template_html(sitemap_path, frontmatter)
+        print("Templated sitemap.xml with source YAML frontmatter.")
+
     # 4. Generate thumbnails for web assets
     generate_thumbnails(DEST / "assets")
 

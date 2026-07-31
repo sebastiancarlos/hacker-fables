@@ -530,6 +530,41 @@
         }
       }
     </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Book",
+      "name": "{{ title }}",
+      "description": "{{ description }}",
+      "author": {
+        "@type": "Person",
+        "name": "{{ author }}",
+        "url": "https://github.com/sebastiancarlos"
+      },
+      "inLanguage": "{{ lang }}",
+      "datePublished": "{{ date }}",
+      "genre": ["Satire", "Cyberpunk", "Science fiction"],
+      "bookFormat": "https://schema.org/EBook",
+      "url": "{{ url }}/{{ basename }}.html",
+      "image": "{{ url }}/{{ cover-image }}",
+      "about": [
+        { "@type": "Thing", "name": "Domain Name System" },
+        { "@type": "Thing", "name": "Global interpreter lock" },
+        { "@type": "Thing", "name": "Common Lisp" }
+      ],
+      "workExample": [
+        { "@type": "Book", "bookFormat": "https://schema.org/EBook",
+          "fileFormat": "application/epub+zip",
+          "url": "{{ url }}/{{ basename }}.epub" },
+        { "@type": "Book", "bookFormat": "https://schema.org/AudiobookFormat",
+          "fileFormat": "audio/mpeg",
+          "url": "{{ url }}/{{ basename }}.mp3" },
+        { "@type": "Book", "bookFormat": "https://schema.org/EBook",
+          "fileFormat": "application/pdf",
+          "url": "{{ url }}/{{ basename }}.pdf" }
+      ]
+    }
+    </script>
   </head>
   <body>
     <div class="container">
