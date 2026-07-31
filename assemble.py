@@ -11,7 +11,6 @@ import re
 import shutil
 import subprocess
 from pathlib import Path
-from urllib.parse import urlparse
 
 from PIL import Image
 
@@ -140,22 +139,17 @@ def main() -> None:
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(src, dst)
 
-    # 3. Template the landing page with YAML frontmatter values
+    # 3. Template the pages with YAML frontmatter values
+    frontmatter = extract_frontmatter(SOURCE_MD)
     index_path = DEST / "index.html"
     if index_path.exists():
-        frontmatter = extract_frontmatter(SOURCE_MD)
         template_html(index_path, frontmatter)
         print("Templated index.html with source YAML frontmatter.")
 
-    # 3b. Template the 404 page with the site base path so relative links
-    # resolve correctly no matter how deep the broken URL is
     not_found_path = DEST / "404.html"
     if not_found_path.exists():
-        base = urlparse(frontmatter.get("url", "")).path or "/"
-        if not base.endswith("/"):
-            base += "/"
-        template_html(not_found_path, {"base": base})
-        print("Templated 404.html with site base path.")
+        template_html(not_found_path, frontmatter)
+        print("Templated 404.html with source YAML frontmatter.")
 
     # 4. Generate thumbnails for web assets
     generate_thumbnails(DEST / "assets")
