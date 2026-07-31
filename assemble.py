@@ -9,6 +9,7 @@ web-optimized thumbnails for images.
 
 import re
 import shutil
+import subprocess
 from pathlib import Path
 
 from PIL import Image
@@ -23,6 +24,11 @@ THUMBNAIL_MAX_SIZE = (400, 400)
 THUMBNAIL_IMAGES = [
     "hacker-fables-cover.jpeg",
 ]
+
+FAVICON_SIZES = {
+    "favicon-32x32.png": 32,
+    "apple-touch-icon.png": 180,
+}
 
 
 def extract_frontmatter(md_path: Path) -> dict[str, str]:
@@ -79,6 +85,41 @@ def generate_thumbnails(assets_dir: Path) -> None:
             print(f"Generated thumbnail: {thumb_path.name}")
 
 
+def generate_favicons(assets_dir: Path) -> None:
+    """Render PNG favicons from the SVG favicon with ``rsvg-convert``.
+
+    Requires the ``rsvg-convert`` binary (librsvg).  Skips with a
+    warning when unavailable so the assemble step degrades gracefully.
+    """
+    svg_path = assets_dir / "favicon.svg"
+    if not svg_path.exists():
+        return
+    if shutil.which("rsvg-convert") is None:
+        print("Warning: rsvg-convert not found; skipping PNG favicons.")
+        return
+
+    for name, size in FAVICON_SIZES.items():
+        out_path = assets_dir / name
+        result = subprocess.run(
+            [
+                "rsvg-convert",
+                "-w",
+                str(size),
+                "-h",
+                str(size),
+                "-o",
+                str(out_path),
+                str(svg_path),
+            ],
+            capture_output=True,
+            text=True,
+        )
+        if result.returncode != 0:
+            print(f"Failed to generate {name}: {result.stderr.strip()}")
+        else:
+            print(f"Generated favicon: {name} ({size}x{size})")
+
+
 def main() -> None:
     if DEST.exists():
         shutil.rmtree(DEST)
@@ -107,6 +148,9 @@ def main() -> None:
 
     # 4. Generate thumbnails for web assets
     generate_thumbnails(DEST / "assets")
+
+    # 5. Generate PNG favicons from the SVG
+    generate_favicons(DEST / "assets")
 
     print(f"Assembled {DEST}")
 
