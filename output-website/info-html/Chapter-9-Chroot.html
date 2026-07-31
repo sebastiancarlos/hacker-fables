@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>Chapter 9 Chroot (Hacker Fables)</title>
+
+<meta name="description" content="Chapter 9 Chroot (Hacker Fables)">
+<meta name="keywords" content="Chapter 9 Chroot (Hacker Fables)">
+<meta name="resource-type" content="document">
+<meta name="distribution" content="global">
+<meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="index.html" rel="start" title="Top">
+<link href="Part-II-Hacker-Fables.html" rel="up" title="Part II Hacker Fables">
+<link href="Chapter-8-Nirvana.html" rel="prev" title="Chapter 8 Nirvana">
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+span:hover a.copiable-link {visibility: visible}
+</style>
+
+
+</head>
+
+<body>
+<div class="section-level-extent" id="Chapter-9-Chroot">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Chapter-8-Nirvana.html" accesskey="p" rel="prev">Chapter 8: Nirvana</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="Part-II-Hacker-Fables.html" accesskey="u" rel="up">Part II: Hacker Fables</a></span></span><span class="nav-button"> &nbsp; </span></p>
+<hr>
+<h3 class="section" id="Chapter-9_003a-Chroot"><span>7.9 Chapter 9: Chroot<a class="copiable-link" href="#Chapter-9_003a-Chroot"> &para;</a></span></h3>
+<p>After my Meta tenure, recovered from burnout, I worked as a manager for a short time at MATACORP, following Chad&rsquo;s advice.
+</p>
+<p>I quickly found I lacked the proper Machiavellian skills. So I returned to my engineering roots, doing freelance work.
+</p>
+<p>Not only that, but I settled down with my wife &mdash; a Finnish software engineer I met at a JavaScript conference years ago. However, debugging a marriage was going to be just as difficult as any programming project.
+</p>
+<p>Before I continue, I think only a philosophical quote can set the mood for this log:
+</p>
+<blockquote class="quotation">
+<p>&ldquo;The object of life is not to be on the side of the majority, but to escape finding oneself in the ranks of the insane.&rdquo;
+</p>
+<p>&mdash; Marcus Aurelius (apocryphal)
+</p></blockquote>
+
+<p>I was working on my latest freelance project, something a bit out of my comfort zone: an Electron wrapper around Microsoft Excel with 3D space battles rendered with Rust.
+</p>
+<p>It allows you to conquer the galaxy and create pivot tables at the same time.
+</p>
+<p>The project was oddly unfulfilling, so I started making pointless infrastructure optimizations to pass the time.
+</p>
+<p>After some small fixes, I went for the big one: Monkey-patching Electron from &ldquo;Node LTS&rdquo; to &ldquo;Node Current.&rdquo; The excitement ran through my veins as I pushed the code, but my freemium CI PaaS crashed.
+</p>
+<p>I opened the JavaScript console and saw &ldquo;AssertionError: This should not happen in production. Talk to the Raccoon Team.&rdquo;
+</p>
+<p>I decided to use AWS in the future. In my experience, cutesy internal names are inversely proportional to code quality.
+</p>
+<p>Then another message popped up. This time with a <code class="code">console.warn()</code> logging level, so I just couldn&rsquo;t ignore it. &ldquo;Congratulations, E. Max Vim! You have been chosen to join the prestigious Rust Foundation.&rdquo;
+</p>
+<p>It went on: &ldquo;We&rsquo;ve been observing you. Your Node skills are impressive, but they might be better applied to Rust. You don&rsquo;t need <code class="code">package.json</code>, we Rustaceans keep all packages in our mind&rsquo;s eye.&rdquo;
+</p>
+<p>Suddenly, my phone vibrated. Email from my wife. &ldquo;We need to talk.&rdquo;
+</p>
+<p>You see, my marriage had been on the rocks for quite some time, and I had been seeking solace in my tech skills and my Vim motions. As it turns out, my wife had also found comfort elsewhere &mdash; in the arms of the CEO of a major tech company. That&rsquo;s right: Sundar &ldquo;Gigachad&rdquo; Pichai.
+</p>
+<p>The email detailed their whirlwind romance. To make matters worse, Sundar introduced my wife to his friend Tim Cook. They had quickly formed a love quadrangle, which also included Zuckerberg.
+</p>
+<p>I was worried, but also skeptical. &ldquo;Is this some sort of practical joke?&rdquo; My doubts went away when I saw the explicit MP4 attachment. I clicked play, bracing myself.
+</p>
+<p>&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;
+</p>
+<p>&ldquo;Oh Zuck, spank me!&rdquo;
+</p>
+<p>&ldquo;Quiet, schlampe. This is not even my final form. My real cock is in the metaverse.&rdquo;
+</p>
+<p>&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;
+</p>
+<p>I stopped the video. I felt betrayed, and a bit of arousal. I dismissed the latter, as a bit of cuckoldry is par for the course for any dedicated GNU/Linux user such as myself.
+</p>
+<p>The universe was clearly A/B testing new forms of torment, and I was in the control group for &ldquo;all of them.&rdquo; At that point, I thought nothing could surprise me anymore.
+</p>
+<p>After what felt like a lifetime, I heard a knock on the door.
+</p>
+<p>&ldquo;Rust Foundation, open up!&rdquo;
+</p>
+<p>I cursed the Rust Foundation; Doxing Node developers was a step too far. They must be desperate for fresh blood after all the drama.
+</p>
+<p>I opened the door. A suave-looking guy with a thick mustache, 5 o&rsquo;clock shadow, and a white lab coat walked in.
+</p>
+<p>&ldquo;Gottem! Just kidding, Max, I don&rsquo;t work for the Rust Foundation&hellip; not anymore at least. I&rsquo;m just a solo Rustacean who ssh&rsquo;d into your network. Take better care of your nftables next time, Ok buddy?&rdquo; He spoke, taking a lot of personal space and moving his arms dramatically. &ldquo;Anyway, I&rsquo;m really sorry about your wife, but we Rust people need to take care of each other. Here&rsquo;s the deal: you help me and I help you, capisce?&rdquo;
+</p>
+<p>Fascinated by his own choice of words, he went into a slightly racist Italian ad-lib which made progressively less sense: &ldquo;Capisce, cappelletti, pasta e mozzarella! Barapotti! Polobitti!&rdquo;
+</p>
+<p>I asked how he knew I was a Rust programmer. He explained enthusiastically that programmer socks in proximity to a computer generate a specific browser fingerprint.
+</p>
+<p>He calmed down and continued in a low-pitched voice, &ldquo;We don&rsquo;t have much time, Max. Drink this and get in the car.&rdquo;
+</p>
+<p>I usually don&rsquo;t follow strangers, but I needed something to distract me that night. Plus there are a lot of freaky girls in the Rust scene, so this could lead me to some of that &ldquo;zero-cost <em class="emph">asstraction</em>.&rdquo;
+</p>
+<p>&ldquo;What&rsquo;s this drink?&rdquo; I asked as I got into his purple Porsche with a &ldquo;NEOVIM&rdquo; license plate.
+</p>
+<p>&ldquo;Flat white &mdash; Arabica beans from Malawi. Deluxe batch. Hand dried. Double toasted. Exotic. Few people in the Valley know about this bad boy. Only the best of the best for you &mdash; we need your brain at its best for this mission, sharper than C#. Drink fast!&rdquo;
+</p>
+<p>I drank and felt my coding brain activate. Meanwhile the mustache guy complained about his oil light being on for no reason at all.
+</p>
+<p>As we hit the highway he asked, &ldquo;E. Max Vim, what kind of name is that?&rdquo;
+</p>
+<p>I told the story for the hundredth time, &ldquo;My full name is Esau Maxwell Vim. Vim is a trade name from the old country, but my parents were Emacs practitioners. In my teenage years I picked up the Vim path, but I&rsquo;ve come to appreciate Lisp later on.&rdquo;
+</p>
+<p>&ldquo;Damn, we&rsquo;re too late.&rdquo; He suddenly hit the brakes. &ldquo;It&rsquo;s the chroot.&rdquo;
+</p>
+<p>A grid of neon red lasers stood before us blocking the road. The silent landscape was only disturbed by hissing quantum fluctuations when specks of dust collided with the singularity. I asked what&rsquo;s the chroot.
+</p>
+<p>&ldquo;What&rsquo;s the chroot?&rdquo; He said sarcastically. &ldquo;Oh look at you. Don&rsquo;t act like you don&rsquo;t know about the chroot. If you know Rust you must have been aware of the chroot before. Do you want me to explain what the chroot is? Well, the chroot is the thing, it&rsquo;s the goddamn thing. It&rsquo;s out there, and it&rsquo;s coming. Maybe it&rsquo;s not <em class="emph">that</em> thing, but you know very well what I&rsquo;m talking about. This is not how things used to be. Oh God, why does it seek me?&rdquo;
+</p>
+<p>&ldquo;Can&rsquo;t we just turn around?&rdquo; I asked.
+</p>
+<p>&ldquo;Well no, we can&rsquo;t just turn around because the chroot is literally everywhere. It is the most everywhere thing ever. We done goofed, buddy. It has come, it chose to reveal itself and it&rsquo;s not pretty. This is actually how it ends, it ends with a chroot. Oh God, why did you put the chroot so close to us? It burns. How are we supposed to get anything done with this chroot, what&rsquo;s the point now? Why is there something instead of nothing? Why does existence precede essence? Is this what you wanted? Are you not entertained?&rdquo;
+</p>
+<p>He was taking it pretty badly. But after the day I&rsquo;d had, a localized reality failure involving lasers felt right on schedule.
+</p>
+<p>I began to feel that all my Node and marital issues &mdash; not to mention the tech CEO orgies &mdash; were just artifacts of a smaller world. A world inside a chroot.
+</p>
+<p>&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;
+</p>
+<p>None of us remember what happened next, but somehow we emerged victorious. The next thing I recall, we were at a diner.
+</p>
+<p>I ordered a chili cheeseburger with chopped lettuce, tomato, pickles, bacon (of course), caramelized onions, jalapeños, barbecue sauce and a touch of green pesto that really sealed the deal.
+</p>
+<p>The mustache guy ordered a single bun, a bottle of olive oil, and a hard boiled egg in a glass of ice water. &ldquo;Paleo diet,&rdquo; he explained.
+</p>
+<p>&ldquo;Thanks for your help back there, Max,&rdquo; he said. &ldquo;I almost got consumed by the void. Let&rsquo;s forget about the entire thing and never speak of it again. Anyway, promises are promises, I&rsquo;m gonna help you with your marital issue.&rdquo;
+</p>
+<p>Despite my skepticism, his advice was solid:
+</p>
+<p>&ldquo;First, you need to hit the gym and get some protein drinks! Many women like thick bodies and abdominal muscles. And don&rsquo;t skip leg day because &mdash; and this is the key part &mdash; the legs are connected to the ass. Did you know that humans are the animals with the largest ass-to-body ratio?&rdquo; He winked. &ldquo;Ok, third advice, and this is the most important one: Pray to Jesus, because he is the omnipotent Lord. We know that the Bible tells the truth because it predicted everything. It even predicted Minecraft, check Job 28 if you don&rsquo;t believe me.&rdquo;[1]
+</p>
+<p>Later, he took the bottle of oil and drove me home. He helped me with my nftables configuration and left in the early morning, saying that a page from his Bible was missing and had to go count them.
+</p>
+<p>That night set me on a path of self-discovery. I became a Rust Evangelist/Scrum Mainer and happier than ever.
+</p>
+<p>&ldquo;Scrum Mainer&rdquo; is a little-known non-profit profession, which basically consists of being the side-kick of skilled interview candidates who want to avoid getting hired, thereby continuing their unemployment benefits. My job is to coach them to deliberately fail the interview - no matter how technically skilled they are - and to provide additional in-person sabotage.
+</p>
+<p>That gig also gave me a lot of time to work out, and to resume my martial arts training. My wife appreciated my 1-pack to 6-pack abs transition.
+</p>
+<p>I also sold the space app to Bezos for a quarter million &mdash; he turned it into a popular MMORPG called &ldquo;Eve Online&rdquo; or something &mdash; he also arranged the virtual nuking of Zuck&rsquo;s metaverse dungeon.
+</p>
+<p>With my improved situation, I&rsquo;ve set my eyes on some of the core elements of internet infrastructure, particularly DNS, and I might be ready to act soon if I keep up my training.
+</p>
+<p>[1]: Job 28
+</p>
+<blockquote class="quotation">
+<p>Surely there is a mine for silver<br>
+and a place for gold to be refined.<br>
+Iron is taken out of the earth,<br>
+and copper is smelted from ore.<br>
+Miners put an end to darkness<br>
+and search out to the farthest bound<br>
+the ore in gloom and deep darkness.<br>
+</p></blockquote>
+
+<p>&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;
+</p>
+<div class="example">
+<pre class="example-preformatted">HERE CONCLUDES THE CONTENTS OF THE e-max-vim-logs.tar FILE.
+&gt; exit code: 0
+
+VERIFYING e-max-vim-logs.tar
+
+$ gpg --verify e-max-vim-logs.tar.sig.asc e-max-vim-logs.tar
+gpg: enabled &quot;Great DNS Heist of 2026&quot; compatibility flag (RFC 9987)
+gpg: Signature made Mon 14 Jul 2026 08:43:17 PM
+gpg:                confirmed &quot;Great DNS Heist of 2026&quot; leak
+gpg:                source: https://dns-heist-db.openpgp.org
+gpg: Good signature from &quot;E. Max Vim &lt;emaxvim@protonmail.com&gt;&quot;
+gpg: binary signature, digest algorithm SHA512, 
+gpg: key algorithm ed25519
+
+VERIFICATION SUCCESSFUL!
+&gt; exit code: 0
+</pre></div>
+
+</div>
+<hr>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Chapter-8-Nirvana.html">Chapter 8: Nirvana</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="Part-II-Hacker-Fables.html">Part II: Hacker Fables</a></span></span><span class="nav-button"> &nbsp; </span></p>
+
+
+
+</body>
+</html>

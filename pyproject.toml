@@ -1,0 +1,42 @@
+[project]
+name = "hacker-fables"
+version = "0.1.0"
+description = "Hacker Fables — a novel about software"
+requires-python = ">=3.14"
+dependencies = [
+    "hacker-press",
+]
+
+[project.urls]
+Repository = "https://github.com/sebastiancarlos/hacker-fables"
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.411",
+    "ruff>=0.15.20",
+    "types-beautifulsoup4>=4.12.0.20250516",
+]
+
+[tool.uv.sources]
+hacker-press = { git = "https://github.com/sebastiancarlos/hacker-press.git" }
+
+# Local development (uncomment to use the local checkout):
+# hacker-press = { path = "../hacker-press", editable = true }
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+exclude = ["*.ipynb"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "N", "RUF100"]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+pythonVersion = "3.14"
+typeCheckingMode = "basic"
+exclude = ["**/__pycache__", ".ruff_cache", ".venv"]

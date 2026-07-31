@@ -1,0 +1,4 @@
+output-documents/hacker-fables.mp4 filter=lfs diff=lfs merge=lfs -text
+output-website/hacker-fables.mp4 filter=lfs diff=lfs merge=lfs -text
+output-documents/*.mp3 filter=lfs diff=lfs merge=lfs -text
+output-website/*.mp3 filter=lfs diff=lfs merge=lfs -text

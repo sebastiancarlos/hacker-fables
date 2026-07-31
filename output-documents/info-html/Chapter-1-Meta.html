@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html>
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>Chapter 1 Meta (Hacker Fables)</title>
+
+<meta name="description" content="Chapter 1 Meta (Hacker Fables)">
+<meta name="keywords" content="Chapter 1 Meta (Hacker Fables)">
+<meta name="resource-type" content="document">
+<meta name="distribution" content="global">
+<meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="index.html" rel="start" title="Top">
+<link href="Part-II-Hacker-Fables.html" rel="up" title="Part II Hacker Fables">
+<link href="Chapter-2-Chicken.html" rel="next" title="Chapter 2 Chicken">
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+span:hover a.copiable-link {visibility: visible}
+ul.mark-bullet {list-style-type: disc}
+</style>
+
+
+</head>
+
+<body>
+<div class="section-level-extent" id="Chapter-1-Meta">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Chapter-2-Chicken.html" accesskey="n" rel="next">Chapter 2: Chicken</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="Part-II-Hacker-Fables.html" accesskey="u" rel="up">Part II: Hacker Fables</a></span></span><span class="nav-button"> &nbsp; </span></p>
+<hr>
+<h3 class="section" id="Chapter-1_003a-Meta"><span>7.1 Chapter 1: Meta<a class="copiable-link" href="#Chapter-1_003a-Meta"> &para;</a></span></h3>
+<p>I wasn&rsquo;t born a hacker. Life made me one. I was once a corporate programmer. Here&rsquo;s the story of my first and only FAANG job. Its aftermath put me squarely on the hacker path.
+</p>
+<p>This is not a rant from a disgruntled ex-employee. These are the raw facts. I won&rsquo;t shy away from the serious corporate espionage or the ethical dilemmas I faced during my brief tenure at Meta.
+</p>
+<p>I&rsquo;m not proud of everything I did. I used to think of myself as an idealistic tech enthusiast, but Meta has a way of bringing the worst out of people.
+</p>
+<p>Considering they fired me for telling some truths, I figured I should write my side of the story, in case I felt like making it public one day.
+</p>
+<p>Besides, their legal team can&rsquo;t touch me &mdash; I checked with my lawyer and my compiler. My logic is sound. More on that later.
+</p>
+<p>&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;
+</p>
+<p>I prepared for the interview frantically, refreshing my knowledge of all the trendy Silicon Valley buzzwords like &ldquo;quantum&rdquo; and &ldquo;default mode network.&rdquo;
+</p>
+<p>The algorithm question was a bit silly &mdash; something only a trendy FAANG company could propose with a straight face: &ldquo;Write a program that generates text like the lyrics of &lsquo;Girls and Boys&rsquo; by Blur and outputs a chain of &lsquo;X who likes Y who likes Z&rsquo; up to an arbitrary depth.&rdquo;
+</p>
+<blockquote class="quotation">
+<p>Girls who want boys<br>
+Who like boys to be girls<br>
+Who do boys like they&rsquo;re girls<br>
+Who do girls like they&rsquo;re boys<br>
+&mdash; &ldquo;Girls and Boys,&rdquo; Blur, 1994
+</p></blockquote>
+
+<p>It seemed surprisingly tailored to a Prolog implementation. Defining a few logical relations would provide far more functionality than initially asked for, thanks to Prolog&rsquo;s math-powered backtracking algorithm.
+</p>
+<p>I weighed the risk of being considered a snob, but went ahead and asked to use Prolog.
+</p>
+<p>The interviewer seemed pleasantly surprised, almost eager to give me the job on the spot. He actually knew someone on that floor who was a Prolog expert.
+</p>
+<p>Five minutes later, a tech bro walked in, half his shirt untucked and wearing a pair of Ray-Bans. My interviewer introduced him as Chad Thunderman, the Prolog expert. He left us alone so Chad could properly assess my skills.
+</p>
+<p>At first, I tackled the problem myself. The algorithm was tricky but nothing I couldn&rsquo;t handle.
+</p>
+<p>From memory, I think my code looked something like this:
+</p>
+<div class="example">
+<pre class="example-preformatted">#!/usr/bin/env swipl --quiet
+
+:- use_module(library(clpfd)).
+
+% ORIGINAL LYRICS:
+% Looking for
+% Girls who want boys
+% Who like boys to be girls
+% Who do boys like they're girls
+% Who do girls like they're boys
+% Always should be someone you really love
+% - &quot;Girls and Boys,&quot; Blur, 1994
+
+% DSL CONVERSION:
+% girls who like boys
+% who like boys (who are girls)
+% who like boys (who get done like they're girls)
+% who like girls (who get done like they're boys)
+
+% TREE STRUCTURE:
+% group(female, none, none, group(
+% male, female, none, group(
+% male, none, female, group(
+% female, none, male, none)))).
+
+% USAGE:
+% 1. Get all possible lyrics up to a max depth:
+% ?- group_maxdepth(G, 4), group_string(G, S).
+% 2. Get the tree structure of some lyrics (pass a max depth to avoid unbounded recursion):
+% ?- group_maxdepth(G, 4), group_string(G, 'boys who like girls').
+% 3. Get the lyrics from a tree structure:
+% ?- group_string(group(male, none, none, group(female, none, none, none)), S).
+% 4. Fill in the blanks with all possibilities:
+% ?- group_depth(G, 3),
+% phrase(group_sentence(G), Tokens),
+% append([[girls, who, like], X, [who, like], Y], Tokens),
+% atomic_list_concat(Tokens, ' ', S).
+
+% Genders
+gender(male).
+gender(female).
+
+% gender_altgender(G, G2)
+% Valid relation between gender and alternative genders (isGender and
+% PerformGender) in the same group.
+gender_altgender(G, none) :-
+gender(G).
+gender_altgender(G, G2) :-
+gender(G),
+gender(G2),
+dif(G, G2).
+
+% Group(Gender, IsGender, PerformGender, LikeGroup).
+% All arguments but Gender are optional.
+% Represents a demographic that can like and can be a target of liking.
+group(Gender, IsGender, PerformGender, none) :-
+gender(Gender),
+gender_altgender(Gender, IsGender),
+gender_altgender(Gender, PerformGender).
+group(Gender, IsGender, PerformGender, group(Gender2, IsGender2, PerformGender2, Group)) :-
+group(Gender, IsGender, PerformGender, none),
+group(Gender2, IsGender2, PerformGender2, Group).
+
+% DCG to produce a phrase from a group.
+% Example:
+% ?- phrase(group_sentence(group(male, none, none, group(female, none, none, group(male, none, none, group(male))))), Tokens).
+% Tokens = [boys, who, like, girls, who, like, boys, who, like, boys].
+group_sentence(group(Gender, IsGender, PerformGender, none)) --&gt;
+{ group(Gender, IsGender, PerformGender, none) },
+gender_phrase(Gender),
+group_info_phrase(IsGender, PerformGender).
+group_sentence(group(Gender, IsGender, PerformGender, Group)) --&gt;
+{ dif(Group, none) },
+group_sentence(group(Gender, IsGender, PerformGender, none)),
+[who, like],
+group_sentence(Group).
+
+gender_phrase(male) --&gt; [boys].
+gender_phrase(female) --&gt; [girls].
+
+isgender_phrase(none) --&gt; [].
+isgender_phrase(Gender) --&gt; [are], gender_phrase(Gender).
+
+performgender_phrase(none) --&gt; [].
+performgender_phrase(Gender) --&gt; [get, done, like, 'they''re'], gender_phrase(Gender).
+
+% Render isGender and PerformGender within parentheses.
+group_info_phrase(none, none) --&gt; [].
+group_info_phrase(IsGender, none) --&gt;
+{ dif(IsGender, none) },
+['(', who], isgender_phrase(IsGender), [')'].
+group_info_phrase(none, PerformGender) --&gt;
+{ dif(PerformGender, none) },
+['(', who], performgender_phrase(PerformGender), [')'].
+group_info_phrase(IsGender, PerformGender) --&gt;
+{ dif(IsGender, none), dif(PerformGender, none) },
+['(', who], isgender_phrase(IsGender), ['and'], performgender_phrase(PerformGender), [')'].
+
+% Relate group and string representation
+% ?- group_string(group(male, none, none, group(female, none, none, group(male, none, none, group(male)))), S).
+% S = 'boys who like girls who like boys who like boys'
+group_string(group(Gender, IsGender, PerformGender, Group), String) :-
+phrase(group_sentence(group(Gender, IsGender, PerformGender, Group)), Tokens),
+atomic_list_concat(Tokens, ' ', String).
+
+% Relate group and depth
+% - group(G0, IG, PG, none) has depth 0
+% - group(G0, IG, PG, group(...)) has depth 1
+group_depth(group(Gender, IsGender, PerformGender, none), 0) :-
+group(Gender, IsGender, PerformGender, none).
+group_depth(group(Gender, IsGender, PerformGender, Group), Depth) :-
+Depth #&gt; 0,
+group(Gender, IsGender, PerformGender, none),
+Depth0 #= Depth - 1,
+group_depth(Group, Depth0).
+
+% Relate group and all integers larger than its depth.
+group_maxdepth(Group, MaxDepth) :-
+MaxDepth #&gt;= Depth,
+Depth #&gt;= 0,
+group_depth(Group, Depth).
+</pre></div>
+
+<p>The code works. Run this query on the <a class="uref" href="https://swish.swi-prolog.org/p/girl_and_boys.pl">playground</a>: <code class="code">findall(S, (group_maxdepth(G, 2), group_string(G, S)), L)</code>
+</p>
+<p>It wasn&rsquo;t many lines of code, excluding the comments. It would&rsquo;ve taken three times as much in JavaScript to achieve the same functionality.
+</p>
+<p>The logic was sound, but I hit a blocker with the required time complexity. I looked at Chad, wondering if he might step in.
+</p>
+<p>Chad cleared his throat. &ldquo;Let me take a look, Max,&rdquo; he said, stepping forward and checking my work. Then, almost too casually, he said:
+</p>
+<p>&ldquo;That&rsquo;s very nice, but let&rsquo;s think this through. Is this implementation correct?&rdquo;
+</p>
+<p>And then, barely above a whisper, he said: &ldquo;Take picture.&rdquo;
+</p>
+<p>I blinked, unsure if I&rsquo;d heard correctly, and watched as Chad began rewriting my code with precision. His fix was airtight, and the optimizations eliminated all bottlenecks. He stepped back and admired his work like an artist. What he said next confirmed my suspicions:
+</p>
+<p>&ldquo;Remember,&rdquo; he said turning to me with a smile, &ldquo;Prolog statements can be both declarative and procedural. Isn&rsquo;t that neat?&rdquo;
+</p>
+<p>The line was so oddly mechanical that it stuck with me. No human talks like that, no matter how comp-soy they are. Chad wasn&rsquo;t a Prolog expert at all &mdash; he was using AI to cheat. Straight out of a spy movie.
+</p>
+<p>But I wasn&rsquo;t intimidated. Instead, I saw an opportunity. I continued the post-interview chit-chat as if nothing happened, while my wheels kept turning. Right before saying goodbye &mdash; almost assured I&rsquo;d gotten the job &mdash; I confronted Chad.
+</p>
+<p>&ldquo;You&hellip; don&rsquo;t actually know Prolog, do you?&rdquo; I asked, slamming the table threateningly.
+</p>
+<p>He chuckled awkwardly. &ldquo;Of course I know Prolog. Why would you think otherwise?&rdquo;
+</p>
+<p>&ldquo;Because you&rsquo;re wearing Meta Ray-Bans,&rdquo; I replied. &ldquo;I saw you muttering commands. You weren&rsquo;t solving that problem yourself; your AI assistant was doing it for you.&rdquo;
+</p>
+<p>Chad&rsquo;s face turned as red as a 500-error page from the 90s, back when &ldquo;red&rdquo; was actually <code class="code">#ff0000</code> and not some Pantone® bullshit. He stammered, &ldquo;I&hellip; Look, no one knows Prolog, right? What were the chances I&rsquo;d be asked to write it?&rdquo;
+</p>
+<p>I leaned back, arms crossed. &ldquo;I&rsquo;m guessing if I mention this little incident, things won&rsquo;t look great for you.&rdquo;
+</p>
+<p>Chad&rsquo;s voice dropped. &ldquo;Alright Max, what do you want?&rdquo;
+</p>
+<p>&ldquo;A better starting offer,&rdquo; I said. &ldquo;Let&rsquo;s say 20% more than whatever you were planning.&rdquo;
+</p>
+<p>&ldquo;That&rsquo;s not exactly how it works&mdash;&rdquo;
+</p>
+<p>&ldquo;Twenty-five!&rdquo; I cut him off. &ldquo;And glowing feedback. You tell them I&rsquo;m not just Prolog-capable; you tell them I&rsquo;m redefining the paradigm of programming itself. Ask your AI for more flattering praise to add on top.&rdquo;
+</p>
+<p>Chad sighed. &ldquo;Fine. You know what? Fine. I&rsquo;ll write you the best damn recommendation Meta&rsquo;s ever seen. But this stays between us.&rdquo;
+</p>
+<p>He later confessed that he had to take a bathroom break before the interview to prompt the Ray-Ban AI, and it almost backfired when he triggered the glasses&rsquo; morality system. Apparently, the AI didn&rsquo;t consider &ldquo;lying about your programming skills&rdquo; to be entirely ethical.
+</p>
+<p>Chad had to convince the AI that his grandmother desperately needed his FAANG paycheck to afford life-saving health insurance. Only then did the AI comply, generating a web-based SaaS interface capable of analyzing a candidate&rsquo;s whiteboard code and returning the correct solution, all using <code class="code">shadcn/ui</code> and React Server Components (despite being a static app with no server at all). Truly state-of-the-art stuff.
+</p>
+<p>&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;
+</p>
+<p>I knew I had leverage over Chad, but I didn&rsquo;t want to push my luck. His glowingly perfect, AI-inspired review secured me a starting salary so high that I practically became the living embodiment of the &ldquo;Lamborghini PHP&rdquo; meme.
+</p>
+<p>They handed me the keys to the kingdom: a sigma-level role on the &ldquo;Harmful Content Detection&rdquo; team.
+</p>
+<p>In layman&rsquo;s terms, I had lone-wolf privileges on Meta&rsquo;s crown jewel &mdash; the very thing they paraded at congressional hearings. This was the algorithm that supposedly separated free speech from hate speech with surgical precision.
+</p>
+<p>My first task was to review a critical piece of logic in the system&rsquo;s morality topology.
+</p>
+<p>The problem became apparent within hours. It was an over-engineered monstrosity. The logic was functional, but it was one hotfix away from imploding.
+</p>
+<p>I decided to rewrite it. Completely. From HACK PHP to SWI-Prolog &mdash; the &ldquo;Swiss Army Knife of Prolog implementations,&rdquo; as I like to call it to amuse myself. Fun times.
+</p>
+<p>I had a vision: a morality topology that wasn&rsquo;t just passable but irrefutably correct. If something was harmful, the algorithm would know. Objective morality.
+</p>
+<p>The method I used was so revolutionary that I&rsquo;ll probably leave most of the details for a future arXiv whitepaper, but here&rsquo;s the gist:
+</p>
+<ul class="itemize mark-bullet">
+<li>Parse every Wikipedia article related to world events. Build a topology of all nouns representing people, places, and abstract concepts.
+</li><li>Use the enormous AI datacenter at my disposal to run sentiment analysis on every entity.
+</li></ul>
+
+<p>I also threw in the Encyclopædia Britannica and some religious texts for good measure: the Quran, the New Revised Standard Version of the Bible, the Talmud, the Book of Changes, and the Vedas for inclusivity. They&rsquo;d balance themselves out.
+</p>
+<p>I convinced the finance department this was worth two &ldquo;Guatemala Years&rdquo; of computing power (Meta&rsquo;s internal cost metric, equivalent to Guatemala&rsquo;s GDP).
+</p>
+<p>After a sleepless week of coding and testing &mdash; fueled by the most experimental and absurdly expensive Silicon Valley coffee &mdash; I increased the system&rsquo;s performance to process millions of posts per day in just 33.33 &ldquo;Guatemala Days&rdquo; (repeating, of course). It was ready to launch.
+</p>
+<p>The first test run went great. My &ldquo;Morality Topology&rdquo; categorized content with unprecedented precision.
+</p>
+<p>Posts flagged as harmful ranged from the expected (hate speech, explicit threats) to the hilariously obscure (A meme about pineapple pizza bore uncanny resemblance to a minor ethnic incident in the 1980s in the Belgian region of Herstappe.)
+</p>
+<p>But the celebration was short-lived.
+</p>
+<p>&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;
+</p>
+<p>Trouble began when my new system flagged an internal test post that read: &ldquo;Meta&rsquo;s mission is to bring the world closer together.&rdquo;
+</p>
+<p>It flagged this with the highest possible &ldquo;harmful&rdquo; score.
+</p>
+<p>At first, I thought it was a bug. Debugging the system revealed no errors in the logic. I traced the issue to an extremely high correlation between &ldquo;Meta&rdquo; and the concept of &ldquo;Terrorist Organization.&rdquo; Intrigued, I ran the query:
+</p>
+<div class="example">
+<pre class="example-preformatted">?- high_correlation(&quot;Meta&quot;, &quot;Terrorism&quot;, Explanation).
+</pre></div>
+
+<p>The logic was sound. There was no way around it.
+</p>
+<p>I considered writing an ad-hoc exception for Meta into the database, but that was practically impossible. The system was designed to detect tampering.
+</p>
+<p>Still, I decided to present my findings, channeling my inner Christian Bale from <em class="emph">The Big Short.</em>
+</p>
+<p>When I walked my team through the results during our Weekly Jamboree Stand-By, the room fell silent. One engineer chuckled nervously.
+</p>
+<p>I demonstrated the logic step by step, showing how the topology reached its conclusions. The inferences weren&rsquo;t just plausible &mdash; they were bulletproof.
+</p>
+<p>But logic doesn&rsquo;t always win hearts, especially when it targets a trillion-dollar company. My manager pulled me aside after the meeting.
+</p>
+<p>&ldquo;Look, Vim, this is impressive,&rdquo; he said, &ldquo;but we can&rsquo;t hit our OKRs like this.&rdquo;
+</p>
+<p>Just before leaving the room, I caught a glimpse of Mark Zuckerberg&rsquo;s hologram flickering to life. It stared intently at the screen, where my code was still displayed.
+</p>
+<p>Long story short, they made me sign a &ldquo;double NDA&rdquo; &mdash; a legal instrument so rare most people don&rsquo;t even know it exists.
+</p>
+<p>&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;
+</p>
+<p>My Prolog journey had reached its &ldquo;epilog.&rdquo;
+</p>
+<p>As I packed my things, Chad walked by, smirking. &ldquo;Guess you flew too close to Prolog.&rdquo;
+</p>
+<p>I glared at him, but he wasn&rsquo;t entirely wrong. He never admitted it, but I&rsquo;m certain he&rsquo;s the one who inserted Meta&rsquo;s mission statement into the test data.
+</p>
+<p>&ldquo;I was once like you, Max,&rdquo; he said. &ldquo;An idealist. Then I realized nothing is above the company narrative &mdash; not even the truth. I told the truth just once in this company, during my interview: I said I wouldn&rsquo;t work very hard, but I&rsquo;d make sure my team aligned with the company&rsquo;s goals. They loved me for it. Maybe give management a try someday.&rdquo;
+</p>
+<p>Minutes later, security escorted me out of the building.
+</p>
+<p>Am I proud of everything I did there? Not entirely. In fact, I might try a more pragmatic approach next time &mdash; bow to the corporate overlords. Everyone seems to be doing it anyway. I&rsquo;m even thinking of applying to this new Slovakian company called <a class="uref" href="https://analognowhere.com/wiki/matacorp">MATACORP</a>.
+</p>
+<p>My lawyer assured me I could share this story. Due to a legal loophole, some courts believe a &ldquo;double NDA&rdquo; nullifies itself, something like &ldquo;the second NDA negates the first in every case.&rdquo; I think the legal term is &ldquo;case-insensitive jurisprudence.&rdquo;
+</p>
+<p>If I release my story and it inspires even one aspiring Prolog programmer to see the potential in their predicates, then maybe it was all worth it.
+</p>
+<p>And remember: Prolog is ideal for problems involving symbolic reasoning, pattern matching, and knowledge representation. Isn&rsquo;t that neat?
+</p>
+<div class="example">
+<pre class="example-preformatted">SHOWING LOGS, PART 2...
+
+$ cat e-max-vim-part-02.log
+</pre></div>
+
+</div>
+<hr>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Chapter-2-Chicken.html">Chapter 2: Chicken</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="Part-II-Hacker-Fables.html">Part II: Hacker Fables</a></span></span><span class="nav-button"> &nbsp; </span></p>
+
+
+
+</body>
+</html>

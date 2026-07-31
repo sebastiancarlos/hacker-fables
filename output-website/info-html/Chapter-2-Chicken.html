@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>Chapter 2 Chicken (Hacker Fables)</title>
+
+<meta name="description" content="Chapter 2 Chicken (Hacker Fables)">
+<meta name="keywords" content="Chapter 2 Chicken (Hacker Fables)">
+<meta name="resource-type" content="document">
+<meta name="distribution" content="global">
+<meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="index.html" rel="start" title="Top">
+<link href="Part-II-Hacker-Fables.html" rel="up" title="Part II Hacker Fables">
+<link href="Chapter-3-Interview.html" rel="next" title="Chapter 3 Interview">
+<link href="Chapter-1-Meta.html" rel="prev" title="Chapter 1 Meta">
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+span:hover a.copiable-link {visibility: visible}
+</style>
+
+
+</head>
+
+<body>
+<div class="section-level-extent" id="Chapter-2-Chicken">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Chapter-3-Interview.html" accesskey="n" rel="next">Chapter 3: Interview</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Chapter-1-Meta.html" accesskey="p" rel="prev">Chapter 1: Meta</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="Part-II-Hacker-Fables.html" accesskey="u" rel="up">Part II: Hacker Fables</a></span></span><span class="nav-button"> &nbsp; </span></p>
+<hr>
+<h3 class="section" id="Chapter-2_003a-Chicken"><span>7.2 Chapter 2: Chicken<a class="copiable-link" href="#Chapter-2_003a-Chicken"> &para;</a></span></h3>
+<p>As I was dealing with the fallout from my Meta experience, I had a bit of an existential crisis. I questioned not only my career, but my very identity.
+</p>
+<p>I guess I was considering quitting programming to become a chicken farmer, but somewhere along the line I thought about doubling down: &ldquo;What if I just become a chicken instead, skipping the middleman?&rdquo;
+</p>
+<p>So, I wrote a surreal chicken web app. It&rsquo;s still available online, together with its GitHub repo, if you want to see the full implementation.
+</p>
+<p>I quickly recovered and moved on, but here&rsquo;s the technical specification I wrote during that troubling time:
+</p>
+<p>&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;
+</p>
+<p>Puk Puk Pukaaak! Cluck cluck&hellip; Bwak Bwak Bwaaak, puk puk pukaaak! Cluck-cluck-cluck bok.
+</p>
+<p>Cluck-a-buh-gawk, cock-a-doodle-doo! Cluckity cluck cluck, puk puk pukaaak!
+</p>
+<p>Bwok bwok bwok, puk puk pukaaak! Cluckity cluck cluck, puk puk pukaaak! Bwwwaaaaaaaaaak!
+</p>
+<div class="example">
+<pre class="example-preformatted">// generateChicken.js
+export const generateChicken = () =&gt; {
+  const bwwwaaaaaaaaaak = [
+    &quot;puk&quot;,
+    &quot;pukaaak&quot;,
+    &quot;cluck&quot;,
+    &quot;cluck-cluck-cluck&quot;,
+    &quot;cluckity&quot;,
+    &quot;bwak&quot;,
+    &quot;waaak&quot;,
+    &quot;bok&quot;,
+    &quot;bwok&quot;,
+    &quot;cluck-a-buh-gawk&quot;,
+    &quot;cock-a-doodle-doo&quot;,
+    &quot;bwwwaaaaaaaaaak&quot;,
+  ];
+  const cluckCluckCluck = [&quot;.&quot;, &quot;...&quot;, &quot;!&quot;, &quot;?&quot;];
+  const bwok = [15, 30, 75];
+
+  const cluckity = bwok[Math.floor(Math.random() * bwok.length)];
+
+  // Bwok bwok Bok Cluckity. Bwak Cluck-cluck-cluck... Bok pukaaak
+  let cockADoodleDoo = &quot;&quot;;
+  let cluckABuhGawk = false;
+  for (let i = 0; i &lt; cluckity; i++) {
+    // Cluck... Bwok cluck
+    let waaak =
+      bwwwaaaaaaaaaak[Math.floor(Math.random() * bwwwaaaaaaaaaak.length)];
+
+    // Cluck-a-buh-gawk
+    // Note: Cluck cluckity Bwak Cluck-cluck-cluck Puk
+    const pukaaak = i === cluckity - 1 || Math.random() &gt; 0.9;
+    const puk = pukaaak
+      ? cluckCluckCluck[Math.floor(Math.random() * cluckCluckCluck.length)]
+      : &quot;&quot;;
+    waaak = waaak + puk;
+
+    // Bwok Bok bwak!
+    // Note: Bwwwaaaaaaaaaak Bwwwaaaaaaaaaak Pukaaak Bok Puk?
+    const cluck = i === 0 || cluckABuhGawk || Math.random() &gt; 0.3;
+    waaak = cluck ? waaak[0].toUpperCase() + waaak.slice(1) : waaak;
+
+    // Cluck... Bwok cluck
+    cluckABuhGawk = pukaaak;
+
+    // Cluck Cluckity Bwwwaaaaaaaaaak
+    cockADoodleDoo = cockADoodleDoo + waaak;
+
+    // Bwwwaaaaaaaaaak Waaak
+    cockADoodleDoo = i === cluckity - 1 ? cockADoodleDoo : cockADoodleDoo + &quot; &quot;;
+  }
+
+  return cockADoodleDoo;
+};
+</pre></div>
+
+<p>Puk puk pukaaak! Cluck cluck&hellip; Bwak Bwak Bwaaak, puk puk pukaaak! Cluck-cluck-cluck bok.
+</p>
+<p>Cluck Pukaaak Cluckity Pukaaak bwok Bwwwaaaaaaaaaak Cluck-a-buh-gawk Pukaaak Cluck-a-buh-gawk bok cluckity Bwak Bwwwaaaaaaaaaak Puk Bwak Bwok cluckity Bwwwaaaaaaaaaak Waaak Cluck-cluck-cluck bok Bwwwaaaaaaaaaak:
+</p>
+<blockquote class="quotation">
+<p>&ldquo;Cluckity Pukaaak Cluck-cluck-cluck Bok cluck Puk Puk waaak. Waaak Cock-a-doodle-doo bwok? Cluckity Waaak Pukaaak bwak&hellip; Cock-a-doodle-doo Cluck-cluck-cluck cock-a-doodle-doo Waaak Cluck-a-buh-gawk Bwwwaaaaaaaaaak&rdquo;
+</p></blockquote>
+
+<p>Cock-a-doodle-doo Puk puk Cluckity Bwwwaaaaaaaaaak cluckity Cluck Bwak Cock-a-doodle-doo Cluck Bok cluck-a-buh-gawk puk Cluck-cluck-cluck Bwok Cluck Cock-a-doodle-doo cock-a-doodle-doo bwak&hellip; Bwak! Cluck-a-buh-gawk Waaak Cock-a-doodle-doo Cluck bwak Cluck Cock-a-doodle-doo Cluck bwwwaaaaaaaaaak! Puk Bwwwaaaaaaaaaak Bwok?
+</p>
+<p>Cluck Cluckity puk bwak Cock-a-doodle-doo cluck&hellip; Pukaaak cluck Bok Cluck-a-buh-gawk waaak Bok Cluck-cluck-cluck Puk cock-a-doodle-doo cluck-a-buh-gawk Waaak Cluck Cluck.
+</p>
+<p>Cluck-a-buh-gawk Cluck-cluck-cluck Cock-a-doodle-doo Bwok Bwak Cluckity! Bwak Cluckity Pukaaak Cluck-cluck-cluck Bwwwaaaaaaaaaak:
+</p>
+<p>Bwak! Bwwwaaaaaaaaaak pukaaak[1] waaak Puk Bwak Puk? Bwok Bwok cluckity Bwok? Cock-a-doodle-doo Bwak&hellip; Bwwwaaaaaaaaaak Bwwwaaaaaaaaaak&hellip; (Bwwwaaaaaaaaaak v2)[2]
+</p>
+<p>[1]: <a class="url" href="https://sebastiancarlos.github.io/hacker-fables/chicken.html">https://sebastiancarlos.github.io/hacker-fables/chicken.html</a>
+</p>
+<p>[2]: <a class="url" href="https://github.com/sebastiancarlos/chicken-ipsum">https://github.com/sebastiancarlos/chicken-ipsum</a>
+</p>
+
+<ul class="mini-toc">
+<li><a href="Cluckity-cluck-Cluck_002dcluck_002dcluck_2026.html" accesskey="1">Cluckity cluck Cluck-cluck-cluck&hellip;</a></li>
+<li><a href="Closing-thoughts.html" accesskey="2">Closing thoughts</a></li>
+</ul>
+</div>
+<hr>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Chapter-3-Interview.html">Chapter 3: Interview</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Chapter-1-Meta.html">Chapter 1: Meta</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="Part-II-Hacker-Fables.html">Part II: Hacker Fables</a></span></span><span class="nav-button"> &nbsp; </span></p>
+
+
+
+</body>
+</html>

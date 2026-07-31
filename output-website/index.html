@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="The satirical cyberpunk novella to read while your AI agent completes Jira tickets." />
+    <meta property="og:title" content="Hacker Fables" />
+    <meta property="og:description" content="The satirical cyberpunk novella to read while your AI agent completes Jira tickets." />
+    <meta property="og:image" content="https://sebastiancarlos.github.io/hacker-fables/assets/hacker-fables-cover-thumb.jpeg" />
+    <meta property="og:url" content="https://sebastiancarlos.github.io/hacker-fables" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hacker Fables" />
+    <meta name="twitter:description" content="The satirical cyberpunk novella to read while your AI agent completes Jira tickets." />
+    <meta name="twitter:image" content="https://sebastiancarlos.github.io/hacker-fables/assets/hacker-fables-cover-thumb.jpeg" />
+    <title>Hacker Fables — Sebastian Carlos</title>
+    <style>
+      :root {
+        --theme-hue-yellow: 45;
+        --theme-hue-green: 120;
+        --theme-hue-red: 0; /* some Pantone© bullshit */
+        --theme-hue: var(--theme-hue-green);
+
+        /* Colors (derived from theme) */
+        --fg-light: hsl(var(--theme-hue), 100%, 94%);
+        --fg: hsl(var(--theme-hue), 100%, 85%);
+        --fg-accent: hsl(var(--theme-hue), 100%, 75%);
+        --border-accent: hsl(var(--theme-hue), 30%, 42%);
+        --kofi-color: hsl(var(--theme-hue), 100%, 92%);
+        --fg-shadow: hsl(var(--theme-hue), 100%, 65%, 0.08);
+        --fg-shadow-bright: hsl(var(--theme-hue), 100%, 65%, 0.12);
+
+        --bg-surface-raised: #1a1a1a;
+        --bg-surface: #111;
+        --bg: #0d0d0d;
+
+        --fg-white: #fff;
+        --fg-bright: #ddd;
+        --fg-soft: #aaa;
+        --fg-subtle: #888;
+        --fg-dim: #555;
+        --fg-muted: #444;
+
+        --border: #2a2a2a;
+
+        --dot-red: hsl(var(--theme-hue-red), 100%, 69%);
+        --dot-yellow: hsl(var(--theme-hue-yellow), 100%, 60%);
+        --dot-green: hsl(var(--theme-hue-green), 100%, 65%);
+
+        /* Spacing */
+        --space-sm: 0.5rem;
+        --space-md: 0.8rem;
+        --space-lg: 1rem;
+        --space-xl: 1.5rem;
+        --space-2xl: 2rem;
+        --space-3xl: 2.5rem;
+
+        /* Borders */
+        --radius-sm: 4px;
+        --radius-md: 6px;
+
+        /* Typography */
+        --font-size-sm: 0.7rem;
+        --font-size-md: 0.8rem;
+        --font-size-lg: 0.85rem;
+        --font-size-xl: 0.9rem;
+        --font-size-2xl: 1.4rem;
+        --font-size-3xl: 1.8rem;
+        --line-height: 1.6;
+        --font-mono: "DejaVu Sans Mono", "Courier New", monospace;
+      }
+
+      @font-face {
+        font-family: "DejaVu Sans Mono";
+        src: url("assets/DejaVuSansMono.woff2") format("woff2");
+        font-display: optional;
+      }
+
+      ::selection {
+        background: var(--fg-accent);
+        color: var(--bg);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--fg);
+        font-family: var(--font-mono);
+        line-height: var(--line-height);
+        display: flex;
+        justify-content: center;
+        padding: var(--space-2xl) var(--space-lg);
+        overflow-x: hidden;
+      }
+
+      a {
+        color: var(--fg-accent);
+        text-decoration: none;
+        transition:
+          color 0.15s,
+          text-shadow 0.15s;
+      }
+
+      a:hover {
+        color: var(--fg-white);
+        text-shadow: 0 0 8px var(--fg-accent);
+      }
+
+      .container {
+        max-width: 770px;
+        position: relative;
+        width: 100%;
+      }
+
+      /* Terminal Header Bar */
+      .term-bar {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md) var(--radius-md) 0 0;
+        background: var(--bg-surface-raised);
+        padding: var(--space-sm) var(--space-lg);
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        font-size: var(--font-size-md);
+        color: var(--fg-dim);
+        cursor: grab;
+        user-select: none;
+        touch-action: none; /* Helps prevent scroll when dragging on mobile */
+      }
+
+      .term-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: inline-block;
+        cursor: pointer;
+        transition: filter 0.15s;
+      }
+      .term-dot:hover {
+        filter: brightness(1.2);
+      }
+      .term-dot.r {
+        background: var(--dot-red);
+      }
+      .term-dot.y {
+        background: var(--dot-yellow);
+      }
+      .term-dot.g {
+        background: var(--dot-green);
+      }
+
+      .term-title {
+        margin-left: auto;
+      }
+
+      .term-body {
+        border: 1px solid var(--border);
+        border-top: none;
+        border-radius: 0 0 var(--radius-md) var(--radius-md);
+        padding: var(--space-2xl);
+        background: var(--bg-surface);
+      }
+
+      /* Book Cover */
+      .cover-wrap {
+        text-align: center;
+        margin-bottom: var(--space-2xl);
+      }
+      .cover-wrap img {
+        max-width: 240px;
+        aspect-ratio: 7 / 9;
+        height: auto;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        filter: drop-shadow(0 4px 20px var(--fg-shadow));
+        transition: filter 0.2s;
+      }
+      .cover-wrap a:hover img {
+        filter: drop-shadow(0 4px 25px var(--fg-shadow-bright));
+        animation: float 3s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-6px);
+        }
+      }
+
+      /* Title Section */
+
+      h1 {
+        font-size: var(--font-size-3xl);
+        font-weight: 700;
+        text-align: center;
+        color: var(--fg-light);
+        letter-spacing: 0.02em;
+      }
+
+      .author {
+        text-align: center;
+        color: var(--fg-subtle);
+        font-size: var(--font-size-xl);
+      }
+
+      .description {
+        text-align: center;
+        padding-top: var(--space-lg);
+        margin-bottom: var(--space-2xl);
+      }
+
+      /* Prompt Line */
+
+      .prompt {
+        margin-bottom: var(--space-lg);
+      }
+      .prompt .caret {
+        color: var(--fg-accent);
+      }
+      .prompt .cmd {
+        color: var(--fg);
+      }
+
+      /* Blurbs  */
+      .blurb-container {
+        margin-bottom: var(--space-3xl);
+      }
+
+      .blurb {
+        border-left: 3px solid var(--border);
+        padding: var(--space-sm) 0 var(--space-sm) var(--space-lg);
+        margin-bottom: var(--space-2xl);
+        color: var(--fg-soft);
+        font-size: var(--font-size-lg);
+        line-height: var(--line-height);
+      }
+
+      .blurb-container .blurb:last-child {
+        margin-bottom: 0;
+      }
+
+      .blurb blockquote {
+        width: 92%;
+      }
+
+      .blurb blockquote em {
+        color: var(--fg-bright);
+        font-style: normal;
+      }
+
+      .blurb figcaption {
+        text-align: right;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+      }
+
+      .blurb figcaption:not(:has(svg)) {
+        padding-top: var(--space-sm);
+      }
+
+      .blurb svg {
+        flex-shrink: 0;
+      }
+
+      /* Community Reviews Grid */
+      .reviews-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: var(--space-lg);
+        margin-bottom: var(--space-3xl);
+      }
+
+      .review-card {
+        display: flex;
+        flex-direction: column;
+        padding: var(--space-lg);
+        background: var(--bg-surface-raised);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        color: var(--fg-soft);
+        text-decoration: none;
+        transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+      }
+
+      .review-card:hover {
+        border-color: var(--fg-accent);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px var(--fg-shadow);
+        color: var(--fg-white);
+      }
+
+      .review-card blockquote {
+        margin: 0 0 var(--space-lg);
+        font-style: italic;
+        line-height: var(--line-height);
+        flex-grow: 1;
+      }
+
+      .review-card blockquote::before {
+        content: '\201c';
+        color: var(--fg-accent);
+      }
+
+      .review-card blockquote::after {
+        content: '\201d';
+        color: var(--fg-accent);
+      }
+
+      .review-card cite {
+        font-size: var(--font-size-sm);
+        color: var(--fg-dim);
+        text-align: right;
+        font-style: normal;
+        transition: color 0.15s;
+      }
+
+      .review-card cite::before {
+        content: '\2014\00a0';
+      }
+
+      .review-card:hover cite {
+        color: var(--fg-accent);
+      }
+
+      .review-card blockquote em {
+        color: var(--fg-bright);
+        font-style: normal;
+      }
+
+      /* Section Headers */
+      .sec-header {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        margin: var(--space-2xl) 0 var(--space-lg);
+        color: var(--fg-light);
+        font-size: var(--font-size-lg);
+        letter-spacing: 0.15em;
+      }
+      .sec-header::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(90deg, var(--border), transparent);
+      }
+
+      /* Download Grid */
+
+      .dl-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: var(--space-lg);
+        margin-bottom: var(--space-3xl);
+      }
+
+      .dl-btn {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        padding: var(--space-sm) var(--space-lg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        background: var(--bg-surface-raised);
+        font-family: inherit;
+        font-size: var(--font-size-md);
+        color: var(--fg);
+        cursor: pointer;
+        transition:
+          border-color 0.15s,
+          background-color 0.15s;
+      }
+
+      .dl-btn:hover,
+      .dl-btn.kofi:hover {
+        border-color: var(--fg-accent);
+        color: var(--fg-white);
+      }
+
+      .dl-btn .ext {
+        font-size: var(--font-size-sm);
+        color: var(--fg-dim);
+        min-width: 48px;
+        text-align: right;
+      }
+      .dl-btn .ext::before {
+        content: "[";
+      }
+      .dl-btn .ext::after {
+        content: "]";
+      }
+      .dl-btn .name {
+        flex: 1;
+      }
+
+      /* Ko-fi Button */
+
+      .dl-btn.kofi {
+        justify-content: center;
+        padding: var(--space-md);
+        font-size: var(--font-size-xl);
+        border-color: var(--border-accent);
+        border-radius: var(--radius-md);
+        color: var(--kofi-color);
+      }
+      .dl-btn.kofi svg {
+        vertical-align: middle;
+      }
+      .kofi-note {
+        font-size: var(--font-size-sm);
+        text-align: center;
+        margin: var(--space-md) 0 var(--space-lg);
+        color: var(--fg-muted);
+      }
+
+      /* CLI Instruction Blocks */
+
+      .cli-block {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: var(--space-lg);
+        margin-bottom: var(--space-xl);
+        overflow-x: auto;
+        font-size: var(--font-size-md);
+      }
+
+      .cli-block.last {
+        margin-bottom: var(--space-3xl);
+      }
+
+      .cli-comment {
+        color: var(--fg-dim);
+        margin-bottom: var(--space-sm);
+      }
+      .prompt-group {
+        margin-bottom: var(--space-xl);
+      }
+      .prompt-group:last-child {
+        margin-bottom: 0;
+      }
+      .prompt-line {
+        white-space: nowrap;
+      }
+      .prompt-line .cmd {
+        white-space: pre;
+      }
+
+      .prompt-line .caret {
+        color: var(--fg-accent);
+      }
+
+      /* Footer */
+
+      footer {
+        margin-top: var(--space-2xl);
+        padding-top: var(--space-lg);
+        text-align: center;
+        font-size: var(--font-size-md);
+        color: var(--fg-muted);
+      }
+
+      /* Blinking Cursor */
+
+      @keyframes blink {
+        0%,
+        50% {
+          opacity: 1;
+        }
+        51%,
+        100% {
+          opacity: 0;
+        }
+      }
+      .cursor {
+        display: inline-block;
+        width: 0.55em;
+        height: 1.1em;
+        background: var(--fg-accent);
+        vertical-align: text-bottom;
+        margin-left: 2px;
+        animation: blink 1s step-end infinite;
+      }
+
+      /* Resize Handle */
+
+      .resize-handle {
+        position: absolute;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: 6px;
+        cursor: ew-resize;
+        z-index: 10;
+      }
+
+      /* Responsive */
+
+      @media (max-width: 500px) {
+        .term-body {
+          padding: var(--space-lg);
+        }
+        .dl-grid {
+          grid-template-columns: 1fr;
+        }
+        h1 {
+          font-size: var(--font-size-2xl);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .cursor {
+          animation: none;
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- terminal window -->
+      <div class="term-bar" aria-label="Drag terminal window">
+        <span class="term-dot r"></span>
+        <span class="term-dot y"></span>
+        <span class="term-dot g"></span>
+        <span class="term-title">bash</span>
+      </div>
+
+      <div class="term-body">
+        <!-- prompt -->
+        <div class="prompt">
+          <span class="caret">$</span>
+          <span class="cmd"> cat ~/hacker-fables </span>
+        </div>
+
+        <!-- cover -->
+        <div class="cover-wrap">
+          <a href="./hacker-fables.html">
+            <img
+              alt="Hacker Fables cover"
+              src="./assets/hacker-fables-cover-thumb.jpeg"
+              width="311"
+              height="400"
+              fetchpriority="high"
+            />
+          </a>
+        </div>
+
+        <!-- title block -->
+        <h1>
+          $
+          <span class="accent"
+            ><a href="./hacker-fables.html">Hacker Fables</a></span
+          >
+        </h1>
+        <p class="author">by Sebastian Carlos</p>
+
+        <p class="description">
+          The satirical cyberpunk novella to read while your AI agent completes
+          Jira tickets.
+        </p>
+
+        <!-- blurbs -->
+        <div class="blurb-container">
+          <figure class="blurb">
+            <blockquote>
+              &ldquo;Dan Brown on <em>ketamine</em>.&rdquo;
+            </blockquote>
+            <figcaption>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="210"
+                height="27"
+                viewBox="0 0 320 50"
+              >
+                <!-- Dynamically colored SVG text -->
+                <text
+                  x="0"
+                  y="38"
+                  font-family="Georgia,'Times New Roman',serif"
+                  font-size="32"
+                  font-weight="700"
+                  fill="var(--fg)"
+                >
+                  The New York Times
+                </text>
+              </svg>
+            </figcaption>
+          </figure>
+
+          <figure class="blurb">
+            <blockquote>
+              &ldquo;Neon Genesis Evangelion meets programming.&rdquo;
+            </blockquote>
+            <figcaption>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="120"
+                height="33"
+                viewBox="0 0 295 97"
+              >
+                <!-- Dynamically colored SVG path -->
+                <path
+                  fill="var(--fg)"
+                  d="M66.9 51.7c1-.5 2.1-1.1 3.1-1.6.4-.2 1.8-.7 2-1.1.1-.2 0-.8 0-1.1v-2.4-17.1-16.7-2.2c0-.1.1-.8 0-.9-.1-.1-.9 0-1 0h-2.2c-.8 0-.7.1-1.2.7-1.9 2.5-3.8 5-5.7 7.6-.9 1.2-1.8 2.3-2.6 3.5-.6.8-.6.9-1.7.9l.3-6.6c.1-1.6.1-3.2.2-4.8 0-.6.1-1.2.1-1.8 0-.2-.1-.8 0-.9.2-.3 2-.1 2.5-.1h37.4c.2 0 1.1-.1 1.3 0 .2.1.1.7.1 1 .1 1.3.1 2.7.2 4 .1 2.9.2 5.7.4 8.6v.6c-.5 0-.9.1-1.3-.2-.4-.3-.7-.9-1-1.3-1.2-1.6-2.4-3.3-3.7-4.9l-3.6-4.8c-.2-.3-.5-1-.9-1.2-.3-.2-.9-.1-1.3-.1h-1.6c-.2 0-1-.1-1.2 0-.1.1 0 .1-.1.3-.2.8 0 1.8 0 2.6v34.8c0 .7-.2 1.7 0 2.4s1.8 1.2 2.5 1.5c.7.4 1.9.7 2.5 1.3.2.2.4 1.2.2 1.5-.1.1-.6 0-.7 0h-22c-.2 0-.9.1-1 0-.1-.4 0-1.2 0-1.5zm37.1-1.8V35.3 11.4 7.5c0-.6.2-1.5 0-2.1-.2-.7-1.4-.8-2.1-1.1-.4-.1-1.7-.4-1.9-.8v-.8h.3c.4-.2 1.2-.2 1.7-.3.9-.2 1.8-.3 2.6-.5 2-.4 4.1-.8 6.1-1.1 1.2-.2 2.4-.5 3.6-.7.3 0 1.5-.2 1.6 0 .1.1 0 .5 0 .6V21.4c3.8-3.8 10.4-5.9 15.7-4.6 4.6 1.1 6.1 5.4 6.1 9.8.1 5.6 0 11.1 0 16.7v4.5c0 .5-.2 1.7 0 2.2.1.2.5.3.7.5.7.4 1.5.8 2.2 1.2.1.1.4.2.4.3.1.1.1 1 0 1.1-.1.2-.1.1-.4.1-1.1.2-2.3 0-3.3 0H122.9c-.1 0-.6.1-.7 0-.1-.1-.1-1.2 0-1.3.3-.4 1.5-.8 1.9-1.1.3-.2 1.2-.5 1.4-.8.2-.3 0-1.4 0-1.7v-4.1c0-5.8.1-11.7 0-17.5 0-1.7-.3-3.7-2-4.6-.9-.5-2.1-.6-3.1-.6-.8 0-1.6.2-2.3.4-.6.2-1.7.6-2.1 1.1-.3.4-.1 1-.1 1.5V48.1c0 .5-.2 1.5 0 1.9.1.2.5.4.8.5.7.4 1.6.8 2.3 1.2.1.1.3.1.3.2.1.1.1 1 0 1.1-.1.1-.2.1-.4.1-1.1.1-2.3 0-3.4 0H101.1c-.1 0-.6.1-.7 0-.1-.1 0-1.1.1-1.3.3-.4 1.4-.8 1.8-1 .7-.3 1.2-.6 1.7-.9zm47.5-13.8c.2 4.4 1.6 9.3 5.6 11.7 2.1 1.2 4.7 1.6 7.1 1.4 2.9-.3 5.3-1.7 7.8-3 0 .4.1 1.1 0 1.5-.2.4-.7.9-1 1.2-.4.4-.9.9-1.4 1.3-1.7 1.4-3.6 2.4-5.6 3.1-3.8 1.3-8.2 1.2-12.1.2-3.1-.8-5.9-2.3-8-4.7-2.1-2.4-3.3-5.5-3.8-8.7-1.1-6.9.2-14.8 5.9-19.4 5-4 13-4.8 18.9-2.4 7.2 2.9 8.4 11.1 8.4 17.9h-19.1c-.9-.1-1.8-.1-2.7-.1zm-.2-1.7c2-.1 4-.2 6.1-.4 1.2-.1 2.5-.1 3.7-.2.2 0 .7 0 .9-.1.3-.2.1-2.2.1-2.6-.1-3.6-.2-8-2.3-11.1-1.5-2.2-3.8-1.8-5.2.2-2.9 3.9-3.3 9.7-3.3 14.2zM-.1 70.9c0-5.6 1.1-11.4 4.2-16.1 3-4.6 7.8-7.6 13-9.1 6.3-1.8 13.3-1.6 19.8-.4 1.4.3 2.8.6 4.1 1 .2.1 1.1.3 1.2.5v.3c.3 1.2.1 2.7.1 3.9.1 3.1.1 6.3.2 9.4-.4 0-1.1.1-1.4 0-.2-.1-.4-.6-.5-.8-.8-1.2-1.6-2.4-2.3-3.7-1.7-2.7-3.5-5.4-5.2-8.1-.9-1.5-3.4-1.5-5-1.5-1.8 0-3.6.3-5.1 1.2-3.4 2.1-5 6.2-5.9 9.9-1.4 5.9-1.3 12.1-1 18.1.3 4.6.7 9.5 2.5 13.7 1.1 2.6 3 4.9 5.9 5.5.9.2 1.8.2 2.8.1.6-.1 2.7-.2 3-.8.1-.2 0-.7 0-.9v-1.7-10.6-4.1c0-.7.2-1-.4-1.4-.7-.4-1.5-.8-2.2-1.3-.5-.3-1.5-.6-1.8-1-.2-.2-.3-1.3-.1-1.5.1-.2.1-.1.4-.1.9-.2 2.1 0 3 0h15.5c1 0 2.1-.1 3.1 0h.4c.1.1.1 1.5 0 1.7-.2.3-1.2.7-1.6.9-.7.4-1.5.8-2.2 1.3-.8.4-.7.4-.7 1.3v16.3c0 .2.1.7 0 .9-.2.5-2.3.8-2.9 1-1.7.5-3.5.9-5.3 1.2-3.5.6-7 .8-10.5.7-5.6-.2-11.5-1.4-16.1-4.8-4-2.9-6.6-7.3-7.8-12.1C.2 77-.1 73.9-.1 70.9zM46 61.8c0-.2-.1-1 0-1.1.1-.1.2 0 .3-.1.6-.3 1.4-.3 2.1-.4 2.3-.4 4.6-.8 7-1.2 1.8-.3 3.6-.7 5.3-.9.5-.1 1.1-.1 1.6.1.5.1.3 0 .4.4.2 1.2 0 2.6 0 3.8v20.9c0 2.5-.7 7.1 1.7 8.6 1.2.8 2.9.8 4.3.5 1.1-.2 3.2-1 3.6-2.2.1-.3 0-.7 0-1v-2.1-13.9-6.4-2.1c0-.2.1-.8 0-1-.3-.3-1.3-.6-1.6-.7-.6-.2-1.1-.5-1.7-.7-.2-.1-.9-.2-1-.4-.1-.1-.1-1 0-1.1.1-.1.1 0 .2-.1.5-.3 1.4-.2 1.9-.3 4.1-.7 8.3-1.6 12.5-2.2.5-.1 1-.1 1.5 0s.3-.1.4.4c.2 1 0 2.4 0 3.5v28.8c0 .3-.1.8 0 1.2.1.3 0 .2.5.4 1 .4 2.1.9 3.1 1.3.3.1.4.1.5.3.1.2.1.9 0 .9-.2.2-1.2.1-1.4.2-2.2.3-4.4.5-6.7.8-2 .2-4 .5-5.9.7-.4.1-.8.1-1.2 0-.2 0-.8 0-.9-.1-.1-.2 0-1 0-1.2v-1.7c0-.3.2-1.1 0-1.4-.2-.3-.6.1-.9.3-.8.7-1.7 1.4-2.6 1.9-3.3 2-7.4 2.9-11.2 2.1-2.8-.6-5.2-2.2-6.4-4.9-.9-1.9-1.1-4-1.1-6V73.8 67v-2.3c0-.2.1-.8 0-1-.2-.3-1.4-.6-1.7-.8-1-.4-1.8-.7-2.6-1.1zm94.3-3.8c.2 0 1.1 0 1.2.2.1.1 0 .8 0 .9v8.8c0 .3-.1.8 0 1.1v.2c.4.4.5-.9.6-1 .9-3.7 2.6-8 6.4-9.5.7-.3 1.4-.4 2.1-.5.6 0 2.3-.2 2.6.3.1.2 0 .7 0 .9V69.6c-2.4-.5-5.1-.4-7.4.1-1.1.2-2.1.5-3.1 1-.5.2-.6.1-.7.5-.1.4 0 1.1 0 1.5V92c0 .2-.1.5 0 .7.2.3.9.5 1.2.6.5.3 1.1.6 1.6.9.2.1.5.2.6.4.1.1.1 1.3 0 1.4-.1.1-.7 0-.9 0h-16.6c-.5 0-1.4.2-1.8 0h-.3c-.1-.1 0-1.2 0-1.3.2-.6 1.5-1 2.1-1.3.4-.2 1.2-.5 1.4-.9.1-.2 0-.8 0-1v-2.1-25.7c0-.1.1-.6 0-.7-.1-.1-.6-.2-.8-.2-.6-.2-1.2-.4-1.8-.5-.6-.2-2.1-.3-1.6-1.3.1-.3.5-.2.9-.3 4.4-.8 8.7-1.6 13.1-2.4.4-.2.8-.2 1.2-.3zm37.7.9v-8-2.3c0-.3.1-.9 0-1.2-.1-.2-.5-.3-.8-.4-.8-.3-1.6-.6-2.5-.9-.6-.2-.9-.1-.9-.8 0-.6-.1-.4.4-.5 1.1-.4 2.4-.4 3.5-.6 3.3-.6 6.5-1.2 9.8-1.8.7-.1 1.4-.3 2.1-.2.8.1.9-.1.9.6.1 1.6 0 3.3 0 4.9v43.8c0 .4-.1.4.2.6.6.4 1.6.6 2.2.8.4.1 1.5.3 1.7.6.1.1.1 1.2 0 1.3-.1.1-.7.1-.8.1-1.4.2-2.7.4-4.1.5-3.1.4-6.2.8-9.4 1.2-.5.1-1.7.3-1.9-.1-.2-.4 0-1.7 0-2.1 0-.3.2-1.6 0-1.8-.2-.2-2.4 1.8-2.7 2-1.2.8-2.5 1.4-3.9 1.8-2.2.6-4.7.6-6.9.1-9.6-2.2-11.6-13.6-10.8-21.9.4-4.4 1.8-8.8 4.8-12 2.8-2.9 6.6-4.4 10.5-4.7 3-.3 5.9-.1 8.6 1zm0 31.9V66.2v-4.6c0-.6-.1-.7-.8-1.1-1.4-.8-3.2-1.1-4.7-.5-2.3.9-3.4 3.6-4 5.8-1.2 4-1.3 8.3-1.2 12.5.1 3.6.2 8 2.2 11.2 1.8 2.8 5.9 3.5 8.5 1.3zM211.1 58c.5.1 1.1-.1 1.3.4.1.3 0 1 0 1.3V91c0 .4-.1 1 0 1.4.1.4.5.5.9.7.6.3 1.1.6 1.7.9.2.1.8.3.9.6 0 .1.1 1.3 0 1.4h-.3c-.6.1-1.4 0-2.1 0h-15.2c-.4 0-1.5.2-1.8 0-.2-.1-.3-1.3-.1-1.5.2-.3.9-.5 1.2-.6.6-.3 1.2-.7 1.8-1 .5-.3.4-.2.4-.6.2-1.5 0-3.2 0-4.7v-7.9-14.4c0-.4.1-1.1 0-1.5-.1-.4-.6-.4-1-.6-.7-.3-1.3-.5-2-.8-.2-.1-1-.2-1.2-.5-.1-.1-.1-1.1 0-1.2.1-.1.3 0 .4-.1.8-.3 1.7-.3 2.6-.5 1.3-.2 2.5-.5 3.8-.7 2.5-.4 4.9-.9 7.4-1.3.5.1.9 0 1.3-.1zm1.4-9.3c-.2 6-8.3 8.6-12 3.9-1.7-2.2-1.8-5.2-.3-7.5s4.4-3.3 7.1-2.7c3 .6 5.2 3.2 5.2 6.3zm43.8 43.9V68.5v-4.6c0-.1.1-.6 0-.7-.1-.2-.7-.3-.9-.3l-1.8-.6c-.3-.1-1.1-.2-1.3-.5-.2-.2-.1-.7-.1-1 0-.6.2-.5.8-.6l6.6-1.2 6.6-1.2c.4-.1.7-.2 1.1-.2.2 0 1.2 0 1.4.1.1.1 0 .7 0 .9v1.9c0 .3-.2 1.2 0 1.5.2.4.6 0 .9-.3.9-.7 1.8-1.3 2.8-1.8 3.6-2 7.9-2.9 12-2.3 2.8.4 5.1 1.9 6.1 4.6.7 1.9.8 3.9.8 5.9v22.8c0 .4-.1 1.1 0 1.5.1.4.4.5.9.7.5.3 1.1.6 1.6.9.2.1.9.3 1 .6.1.2.1 1.2 0 1.3-.1.2.1 0-.2.1-.4.2-1.3 0-1.8 0h-14.3c-.6 0-2.9.3-3.2-.1-.1-.1-.1-1.2 0-1.4.1-.2.7-.4.9-.5.6-.3 1.1-.6 1.7-.9.2-.1.8-.3.9-.5.1-.2 0-.6 0-.8v-2.2-7-13.5c0-1.6.1-3.4-.9-4.8-.8-1.2-2.2-1.5-3.6-1.6-1.1 0-2.1.1-3.1.4-.5.2-2 .6-2.3 1.2-.1.2 0 .6 0 .8V91c0 .3-.1 1 0 1.3.1.4.7.5 1 .7.5.3 1.1.6 1.6.9.2.1.6.3.7.4.1.1.1 1.3 0 1.4 0 .1-.1 0-.2 0-.4.2-1.4 0-1.8 0h-16.8c-.5 0-.6.1-.7-.2-.1-.2-.1-1.1 0-1.3.1-.2.7-.4.9-.5 1-.1 1.8-.6 2.7-1.1zm-21.2-18.4c0-2.6.1-5.3-.1-8-.3-2.9-1.1-6.1-4.4-6.7-1-.2-2.8-.5-3.5.3-.7.7-1.2 1.7-1.8 2.5l-5.1 6.9c-.3.4-.6 1.2-1 1.4-.1.1-1.1.1-1.1 0-.1-.1 0-.8 0-1v-8.1c0-.3-.1-.8 0-1.1.2-.5 2.4-.8 2.9-1 2.8-.7 5.7-1.2 8.6-1.4 4.1-.3 8.7-.2 12.5 1.6 3 1.4 4.9 3.9 5.4 7.1.3 1.6.2 3.4.2 5v20c0 .3-.2 1.1 0 1.3.1.1.6.2.7.2.8.2 1.5.4 2.3.6.5.1.6.1.6.6s.1.5-.5.7c-.7.3-1.4.6-2.1.8-3.7 1.1-9.5 1.4-12.2-2-.2-.3-.8-1.6-1.1-1.7-.4-.1-1.6 1.5-2 1.8-1.6 1.4-3.7 2.2-5.8 2.5-3.9.5-8.1-.3-10.5-3.7-2-2.9-2.4-7.4-.9-10.6 2.7-6.1 10.7-6.7 16.5-7.7.7 0 1.5-.2 2.4-.3zm0 16.6V76c-3 .2-6.1.4-7.2 3.7-.8 2.2-.8 4.8-.5 7.1.2 1.6.6 3.6 2.1 4.6 1.6 1.1 4.3.9 5.6-.6zM108.5 74.2c0-2.6.1-5.3-.1-8-.3-2.9-1.1-6.1-4.4-6.7-1-.2-2.8-.5-3.5.3-.7.7-1.2 1.7-1.8 2.5l-5.1 6.9c-.3.4-.6 1.2-1 1.4-.1.1-1.1.1-1.1 0-.1-.1 0-.8 0-1v-8c0-.3-.1-.8 0-1.1.2-.5 2.3-.8 2.9-1 2.8-.7 5.7-1.2 8.5-1.4 4.1-.3 8.7-.2 12.5 1.6 3 1.4 4.9 3.9 5.4 7.1.3 1.6.2 3.4.2 5v20c0 .3-.2 1.1 0 1.3.1.1.6.2.7.2.8.2 1.5.4 2.3.6.5.1.6.1.6.6s.1.5-.5.7c-.7.3-1.4.6-2.1.8-3.7 1.1-9.5 1.4-12.2-2-.2-.3-.8-1.6-1.1-1.7-.4-.1-1.6 1.5-1.9 1.8-1.6 1.4-3.7 2.2-5.8 2.5-3.9.5-8.1-.3-10.5-3.7-2-2.9-2.4-7.4-.9-10.6 2.7-6.1 10.7-6.7 16.4-7.7.8-.1 1.6-.3 2.5-.4zm0 16.6V76c-3 .2-6.1.4-7.2 3.7-.8 2.2-.8 4.8-.5 7.1.2 1.6.6 3.6 2.1 4.6 1.6 1.1 4.3.9 5.6-.6z"
+                />
+              </svg>
+            </figcaption>
+          </figure>
+
+          <figure class="blurb">
+            <blockquote>
+              &ldquo;The world&rsquo;s first
+              <em>LeetCode-Hard Sci-Fi</em> Novel.&rdquo;
+            </blockquote>
+            <figcaption>— LeetCode Weekly Digest</figcaption>
+          </figure>
+
+          <figure class="blurb">
+            <blockquote>
+              &ldquo;If you think you&rsquo;re a really good programmer, read
+              <em>Hacker Fables</em>. You should definitely send me a resume if
+              you can read the whole thing.&rdquo;
+            </blockquote>
+            <figcaption>— Bill Gates</figcaption>
+          </figure>
+
+          <figure class="blurb">
+            <blockquote>
+              &ldquo;A fitting swan song for the age of human
+              programmers.&rdquo;
+            </blockquote>
+            <figcaption>— Sam Altman</figcaption>
+          </figure>
+        </div>
+
+        <!-- reviews -->
+        <div class="sec-header">WHAT HACKERS ARE SAYING</div>
+
+        <div class="reviews-grid">
+          <a href="https://lobste.rs/s/sca1qx/hacker_fables_satirical_cyberpunk#c_mvojr8" class="review-card" target="_blank" rel="noopener noreferrer">
+            <blockquote>Thanks for this gem, been chuckling at work for almost three hours now, <em>remarkable work</em></blockquote>
+            <cite>ika-twb @ Lobsters</cite>
+          </a>
+          <a href="https://lemmy.sdf.org/post/56029619" class="review-card" target="_blank" rel="noopener noreferrer">
+            <blockquote>I've been reading for 20 minutes and <em>honestly howling</em>, let me put on some Darude and finish this</blockquote>
+            <cite>kernelle @ Lemmy</cite>
+          </a>
+          <a href="https://lobste.rs/s/sca1qx/hacker_fables_satirical_cyberpunk#c_keejxn" class="review-card" target="_blank" rel="noopener noreferrer">
+            <blockquote>Nifty. Flashbacks of John Sundman. And a little BOFH.</blockquote>
+            <cite>anagnost @ Lobsters</cite>
+          </a>
+          <a href="https://lemmy.sdf.org/post/56029619" class="review-card" target="_blank" rel="noopener noreferrer">
+            <blockquote>This is the <em>greatest thing since grep!</em></blockquote>
+            <cite>SW42 @ Lemmy</cite>
+          </a>
+        </div>
+
+        <!-- formats -->
+        <div class="sec-header">
+          AVAILABLE FORMATS (ORDER BY difficulty ASC;)
+        </div>
+
+        <div class="dl-grid">
+          <a href="./hacker-fables.html" class="dl-btn">
+            <span class="ext">html</span>
+            <span class="name">HTML</span>
+          </a>
+          <a href="./hacker-fables.mp4" class="dl-btn">
+            <span class="ext">mp4</span>
+            <span class="name">Video Audiobook</span>
+          </a>
+          <a href="https://www.youtube.com/watch?v=Quiai9qXzjs" class="dl-btn">
+            <span class="ext">mp4</span>
+            <span class="name">YouTube</span>
+          </a>
+          <a href="./hacker-fables.pdf" class="dl-btn">
+            <span class="ext">pdf</span>
+            <span class="name">PDF</span>
+          </a>
+          <a href="./hacker-fables.epub" class="dl-btn">
+            <span class="ext">epub</span>
+            <span class="name">EPUB</span>
+          </a>
+          <a href="./hacker-fables.mp3" class="dl-btn">
+            <span class="ext">mp3</span>
+            <span class="name">Audiobook</span>
+          </a>
+          <a href="./hacker-fables.md" class="dl-btn">
+            <span class="ext">md</span>
+            <span class="name">Markdown</span>
+          </a>
+          <a href="./hacker-fables.man" class="dl-btn">
+            <span class="ext">man</span>
+            <span class="name">Man page</span>
+          </a>
+          <a href="./hacker-fables.info" class="dl-btn">
+            <span class="ext">info</span>
+            <span class="name">GNU Info</span>
+          </a>
+          <a
+            href="https://github.com/sebastiancarlos/hacker-fables"
+            class="dl-btn"
+          >
+            <span class="ext">git</span>
+            <span class="name">Compile it</span>
+          </a>
+        </div>
+
+        <!-- support -->
+        <div class="sec-header">SUPPORT THE AUTHOR</div>
+
+        <a
+          href="https://ko-fi.com/sebastiancarlos"
+          class="dl-btn kofi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Buy me a coffee
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="var(--kofi-color)"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+            <line x1="6" y1="2" x2="6" y2="4" />
+            <line x1="10" y1="2" x2="10" y2="4" />
+            <line x1="14" y1="2" x2="14" y2="4" />
+          </svg>
+        </a>
+        <p class="kofi-note"># First $50 funds a real (non-AI) cover for the book.</p>
+
+        <!-- terminal streaming feature -->
+        <div class="sec-header">READ FROM YOUR TERMINAL</div>
+
+        <!-- Man Page Instructions -->
+        <div class="cli-block">
+          <div class="prompt-group">
+            <div class="cli-comment"># Read it as a man page</div>
+            <div class="prompt-line">
+              <span class="caret">$</span>
+              <span class="cmd">curl -sL https://sebastiancarlos.github.io/hacker-fables/hacker-fables.man | man -l -</span
+              >
+            </div>
+          </div>
+
+          <div class="prompt-group">
+            <div class="cli-comment"># Or install it system-wide</div>
+            <div class="prompt-line">
+              <span class="caret">$</span>
+              <span class="cmd">curl -sL https://sebastiancarlos.github.io/hacker-fables/hacker-fables.man \</span>
+            </div>
+            <div class="prompt-line">
+              <span class="cmd">  | sudo tee /usr/local/share/man/man1/hacker-fables.1 > /dev/null \</span>
+            </div>
+            <div class="prompt-line">
+              <span class="cmd">  && man hacker-fables</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- GNU Info Instructions -->
+        <div class="cli-block last">
+          <div class="prompt-group">
+            <div class="cli-comment"># Read it as a GNU Info manual</div>
+            <div class="prompt-line">
+              <span class="caret">$</span>
+              <span class="cmd">info -f <(curl -sL https://sebastiancarlos.github.io/hacker-fables/hacker-fables.info)</span>
+            </div>
+          </div>
+
+          <div class="prompt-group">
+            <div class="cli-comment"># Or install it system-wide</div>
+            <div class="prompt-line">
+              <span class="caret">$</span>
+              <span class="cmd">curl -sL https://sebastiancarlos.github.io/hacker-fables/hacker-fables.info \</span>
+            </div>
+            <div class="prompt-line">
+              <span class="cmd">  | sudo tee /usr/local/share/info/hacker-fables.info > /dev/null \</span>
+            </div>
+            <div class="prompt-line">
+              <span class="cmd">  && sudo install-info /usr/local/share/info/hacker-fables.info \</span>
+            </div>
+            <div class="prompt-line">
+              <span class="cmd">  /usr/local/share/info/dir \</span>
+            </div>
+            <div class="prompt-line">
+              <span class="cmd">  && info hacker-fables</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- footer -->
+        <footer>
+          <p>Published under the terms of the GNU FPLv3.</p>
+          <p>All copyrights (and copylefts) reserved.</p>
+          <p><span class="cursor"></span></p>
+        </footer>
+      </div>
+
+      <div class="resize-handle"></div>
+    </div>
+
+    <script>
+      const bar = document.querySelector(".term-bar");
+      const handle = document.querySelector(".resize-handle");
+      const win = document.querySelector(".container");
+
+      let dragging = false,
+        resizing = false;
+      let sx = 0,
+        sy = 0,
+        mx = 0,
+        my = 0,
+        sw = 0;
+
+      // === Easter Egg Logic ===
+      const setHue = (hue) =>
+        document.documentElement.style.setProperty("--theme-hue", hue);
+
+      document
+        .querySelector(".term-dot.r")
+        .addEventListener("click", () => setHue(0)); // Red
+      document
+        .querySelector(".term-dot.y")
+        .addEventListener("click", () => setHue(45)); // Yellow
+      document
+        .querySelector(".term-dot.g")
+        .addEventListener("click", () => setHue(120)); // Green
+
+      // Extract client X/Y to support both Mouse and Touch
+      function getX(e) {
+        return e.touches ? e.touches[0].clientX : e.clientX;
+      }
+      function getY(e) {
+        return e.touches ? e.touches[0].clientY : e.clientY;
+      }
+
+      function startDrag(e) {
+        // Prevent triggering the window drag if the user clicks a window button
+        if (e.target.classList.contains("term-dot")) return;
+
+        dragging = true;
+        bar.style.cursor = "grabbing";
+        mx = getX(e);
+        my = getY(e);
+
+        const l = win.style.left;
+        const t = win.style.top;
+        sx = l && l.endsWith("px") ? parseFloat(l) : 0;
+        sy = t && t.endsWith("px") ? parseFloat(t) : 0;
+
+        win.style.userSelect = "none";
+
+        // Prevent default only on mouse events, not touch
+        // to avoid interfering with mobile tapping behaviors
+        if (!e.touches) e.preventDefault();
+      }
+
+      function startResize(e) {
+        resizing = true;
+        document.body.style.cursor = "ew-resize";
+        mx = getX(e);
+        sw = win.offsetWidth;
+
+        win.style.userSelect = "none";
+        if (!e.touches) e.preventDefault();
+      }
+
+      function doMove(e) {
+        if (dragging) {
+          win.style.left = sx + getX(e) - mx + "px";
+          win.style.top = sy + getY(e) - my + "px";
+
+          // Prevent screen scroll while actively dragging
+          if (e.touches) e.preventDefault();
+        }
+
+        if (resizing) {
+          const w = Math.min(960, Math.max(360, sw + getX(e) - mx));
+          win.style.width = w + "px";
+          win.style.maxWidth = "none";
+
+          // Prevent screen scroll while actively resizing
+          if (e.touches) e.preventDefault();
+        }
+      }
+
+      function stopAll() {
+        dragging = false;
+        resizing = false;
+        bar.style.cursor = "";
+        document.body.style.cursor = "";
+        win.style.userSelect = "";
+      }
+
+      // Desktop Listeners
+      bar.addEventListener("mousedown", startDrag);
+      handle.addEventListener("mousedown", startResize);
+      document.addEventListener("mousemove", doMove);
+      document.addEventListener("mouseup", stopAll);
+
+      // Mobile / Touch Listeners (passive: false is needed for preventDefault)
+      bar.addEventListener("touchstart", startDrag, { passive: false });
+      handle.addEventListener("touchstart", startResize, { passive: false });
+      document.addEventListener("touchmove", doMove, { passive: false });
+      document.addEventListener("touchend", stopAll);
+    </script>
+  </body>
+</html>

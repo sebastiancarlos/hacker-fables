@@ -1,0 +1,6 @@
+.venv/
+.env
+intermediate-build-assets/*
+!intermediate-build-assets/audio-source.txt
+!intermediate-build-assets/audio.md
+epub_build_contents/

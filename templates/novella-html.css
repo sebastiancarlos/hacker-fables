@@ -1,0 +1,37 @@
+/* ── Novella-specific HTML overrides ─────────────────────────── */
+
+/* Code colors per section */
+#part-3 code,
+section[id^="chapter-3-"] code {
+  color: tomato;
+}
+#chapter-2-8 code {
+  color: blueviolet;
+}
+#chapter-3-7 code {
+  color: mediumseagreen;
+}
+
+/* Cursor-blink colors per section */
+#part-3 .cursor-blink,
+section[id^="chapter-3-"] .cursor-blink {
+  background-color: tomato;
+}
+#chapter-2-8 .cursor-blink {
+  background-color: blueviolet;
+}
+
+/* Selection colors per section */
+#part-3 ::selection,
+section[id^="chapter-3-"] ::selection {
+  background: tomato;
+  color: #111;
+}
+#chapter-3-7 ::selection {
+  background: mediumseagreen;
+  color: #fff;
+}
+#chapter-2-8 ::selection {
+  background: blueviolet;
+  color: #111;
+}
