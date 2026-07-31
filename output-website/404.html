@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="/hacker-fables/" />
+    <title>404 — Hacker Fables</title>
+    <meta name="description" content="404: No such file or directory." />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0d0d0d" />
+    <style>
+      :root {
+        --fg-light: hsl(120, 100%, 94%);
+        --fg: hsl(120, 100%, 85%);
+        --fg-accent: hsl(120, 100%, 75%);
+        --fg-dim: #555;
+        --border: #2a2a2a;
+        --bg-surface-raised: #1a1a1a;
+        --bg-surface: #111;
+        --bg: #0d0d0d;
+        --dot-red: hsl(0, 100%, 69%);
+        --dot-yellow: hsl(45, 100%, 60%);
+        --dot-green: hsl(120, 100%, 65%);
+        --space-sm: 0.5rem;
+        --space-lg: 1rem;
+        --space-2xl: 2rem;
+        --radius-md: 6px;
+        --font-size-md: 0.8rem;
+        --font-size-lg: 0.85rem;
+        --line-height: 1.6;
+        --font-mono: "DejaVu Sans Mono", "Courier New", monospace;
+      }
+
+      @font-face {
+        font-family: "DejaVu Sans Mono";
+        src: url("assets/DejaVuSansMono.woff2") format("woff2");
+        font-display: optional;
+      }
+
+      ::selection {
+        background: var(--fg-accent);
+        color: var(--bg);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--fg);
+        font-family: var(--font-mono);
+        line-height: var(--line-height);
+        display: flex;
+        justify-content: center;
+        padding: var(--space-2xl) var(--space-lg);
+        overflow-x: hidden;
+      }
+
+      a {
+        color: var(--fg-accent);
+        text-decoration: none;
+        transition:
+          color 0.15s,
+          text-shadow 0.15s;
+      }
+
+      a:hover {
+        color: #fff;
+        text-shadow: 0 0 8px var(--fg-accent);
+      }
+
+      .container {
+        max-width: 770px;
+        margin-top: 25vh;
+        position: relative;
+        width: 100%;
+      }
+
+      .term-bar {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md) var(--radius-md) 0 0;
+        background: var(--bg-surface-raised);
+        padding: var(--space-sm) var(--space-lg);
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        font-size: var(--font-size-md);
+        color: var(--fg-dim);
+        user-select: none;
+      }
+
+      .term-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+
+      .term-dot.r { background: var(--dot-red); }
+      .term-dot.y { background: var(--dot-yellow); }
+      .term-dot.g { background: var(--dot-green); }
+
+      .term-title {
+        margin-left: auto;
+      }
+
+      .term-body {
+        border: 1px solid var(--border);
+        border-top: none;
+        border-radius: 0 0 var(--radius-md) var(--radius-md);
+        padding: var(--space-2xl);
+        background: var(--bg-surface);
+      }
+
+      .prompt {
+        margin-bottom: var(--space-lg);
+      }
+
+      .prompt .caret {
+        color: var(--fg-accent);
+      }
+
+      .prompt .cmd {
+        color: var(--fg);
+      }
+
+      .prompt .cmd .cursor {
+        display: inline-block;
+        width: 0.55em;
+        height: 1em;
+        background: var(--fg-accent);
+        vertical-align: text-bottom;
+        animation: blink 1s step-end infinite;
+      }
+
+      @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0; }
+      }
+
+      .error {
+        color: var(--fg-dim);
+        font-size: var(--font-size-md);
+      }
+
+      .status {
+        color: var(--fg);
+        font-size: var(--font-size-md);
+        margin-bottom: var(--space-2xl);
+      }
+
+      .actions {
+        font-size: var(--font-size-lg);
+      }
+
+      .actions .prompt-line .caret {
+        color: var(--fg-accent);
+      }
+
+      @media (max-width: 500px) {
+        .term-body {
+          padding: var(--space-lg);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .cursor {
+          animation: none;
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="term-bar">
+        <span class="term-dot r"></span>
+        <span class="term-dot y"></span>
+        <span class="term-dot g"></span>
+        <span class="term-title">bash</span>
+      </div>
+
+      <div class="term-body">
+        <div class="prompt">
+          <span class="caret">$</span>
+          <span class="cmd"> cat ./404 <span class="cursor"></span></span>
+        </div>
+
+        <p class="error">No such file or directory</p>
+        <p class="status">The page you seek has been garbage-collected.</p>
+        <div class="actions">
+          <div class="prompt-line"><span class="caret">$</span> <a href="./index.html">Back to the hub</a></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
