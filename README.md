@@ -14,7 +14,7 @@ tickets.**
 Welcome to the source code of **Hacker Fables**.
 
 This repository contains both the text of the novella and the
-open-source **[hacker_press](https://github.com/sebastiancarlos/hacker-press)**
+open-source **[hacker-press](https://github.com/sebastiancarlos/hacker-press)**
 publishing pipeline that compiles it.
 
 If you just want to read the book, head over
